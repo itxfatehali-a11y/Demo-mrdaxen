@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MR. DAXEN – Fluffy Formula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream: #F4EFE4;
+    --black: #0D0C0A;
+    --lime: #C9F135;
+    --rust: #D94F2B;
+    --warm-gray: #8A8274;
+    --card-bg: #EDE8DC;
+    --border: #0D0C0A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Space Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: var(--lime);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+  }
+  .cursor.big { width: 52px; height: 52px; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ===================== NAV ===================== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 40px;
+    background: var(--black);
+    border-bottom: 2px solid var(--lime);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--lime); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lime); }
+
+  .nav-cta {
+    background: var(--lime);
+    color: var(--black) !important;
+    padding: 10px 22px;
+    border: 2px solid var(--lime);
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s !important;
+  }
+  .nav-cta:hover { background: transparent !important; color: var(--lime) !important; }
+
+  .nav-burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+  .nav-burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--cream);
+  }
+
+  /* ===================== HERO ===================== */
+  #hero {
+    min-height: 100vh;
+    padding-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    padding: 80px 60px 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--lime);
+    color: var(--black);
+    padding: 6px 14px;
+    margin-bottom: 28px;
+    font-weight: 700;
+    transform: rotate(-1.5deg);
+    width: fit-content;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 9vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+  }
+
+  .hero-title .line1 { display: block; }
+  .hero-title .line2 {
+    display: block;
+    color: var(--rust);
+    -webkit-text-stroke: 2px var(--rust);
+    font-style: italic;
+  }
+  .hero-title .line3 {
+    display: block;
+    -webkit-text-stroke: 2px var(--black);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--warm-gray);
+    max-width: 380px;
+    margin: 28px 0 40px;
+    font-style: italic;
+  }
+
+  .hero-sub strong { color: var(--black); font-style: normal; }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--black);
+    color: var(--lime);
+    padding: 16px 36px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid var(--black);
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--lime);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 0;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover span { color: var(--black); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--black);
+    padding: 16px 36px;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 2px solid var(--black);
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { background: var(--black); color: var(--cream); }
+
+  .hero-right {
+    background: var(--black);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-product-visual {
+    position: relative;
+    width: 280px;
+    height: 380px;
+  }
+
+  .product-can {
+    width: 200px;
+    height: 320px;
+    background: linear-gradient(160deg, #1a1a1a 0%, #2d2d2d 40%, #111 100%);
+    border-radius: 16px 16px 24px 24px;
+    border: 2px solid #333;
+    margin: auto;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-16px) rotate(1deg); }
+  }
+
+  .product-can-label {
+    position: absolute;
+    inset: 20px 10px;
+    background: var(--cream);
+    border-radius: 8px 8px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px;
+    overflow: hidden;
+  }
+
+  .product-can-label::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 60%;
+    background: var(--black);
+    z-index: 0;
+  }
+
+  .can-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--lime);
+    letter-spacing: 0.15em;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 2px;
+  }
+
+  .can-product {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .can-tm {
+    font-size: 0.5rem;
+    color: var(--warm-gray);
+    position: relative;
+    z-index: 1;
+    font-family: 'Space Mono', monospace;
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+
+  .can-divider {
+    width: 80%;
+    height: 2px;
+    background: var(--lime);
+    position: relative;
+    z-index: 1;
+    margin: 10px 0;
+  }
+
+  .can-tagline {
+    font-size: 0.55rem;
+    color: var(--warm-gray);
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    position: relative;
+    z-index: 1;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+  }
+
+  .can-volume {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--black);
+    position: relative;
+    z-index: 1;
+    margin-top: 8px;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 110px;
+    height: 110px;
+    background: var(--lime);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: spin-badge 12s linear infinite;
+    z-index: 5;
+  }
+
+  @keyframes spin-badge {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .badge-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--black);
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    right: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 10rem;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    pointer-events: none;
+    animation: scroll-bg 8s linear infinite;
+  }
+
+  @keyframes scroll-bg {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===================== TICKER ===================== */
+  .ticker {
+    background: var(--lime);
+    padding: 14px 0;
+    overflow: hidden;
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+    position: relative;
+    z-index: 10;
+  }
+
+  .ticker-track {
+    display: flex;
+    gap: 0;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .ticker-track span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    padding: 0 32px;
+  }
+
+  .ticker-track .dot {
+    color: var(--rust);
+    font-size: 1.4rem;
+    padding: 0 8px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===================== PRODUCT SECTION ===================== */
+  #product {
+    padding: 120px 60px;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--warm-gray);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 6vw, 6.5rem);
+    line-height: 0.95;
+    margin-bottom: 60px;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .product-main-visual {
+    background: var(--black);
+    aspect-ratio: 4/5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-main-visual::after {
+    content: 'FLUFFY FORMULA';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    color: rgba(201, 241, 53, 0.06);
+    writing-mode: vertical-lr;
+    letter-spacing: 0.1em;
+    right: 10px;
+    top: 0;
+    bottom: 0;
+  }
+
+  .big-product-can {
+    width: 180px;
+    height: 290px;
+    background: linear-gradient(160deg, #222 0%, #2a2a2a 50%, #111 100%);
+    border-radius: 14px 14px 22px 22px;
+    border: 1.5px solid #3a3a3a;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 20px 0 60px rgba(201,241,53,0.08);
+  }
+
+  .big-can-label {
+    position: absolute;
+    inset: 14px 8px;
+    background: var(--cream);
+    border-radius: 6px 6px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 10px;
+    overflow: hidden;
+  }
+
+  .big-can-label::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 55%;
+    background: var(--black);
+    z-index: 0;
+  }
+
+  .big-can-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    color: var(--lime);
+    letter-spacing: 0.15em;
+    position: relative;
+    z-index: 1;
+  }
+  .big-can-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    line-height: 1;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  .big-can-line {
+    width: 75%;
+    height: 1.5px;
+    background: var(--lime);
+    position: relative;
+    z-index: 1;
+    margin: 7px 0;
+  }
+  .big-can-tagline {
+    font-size: 0.42rem;
+    font-family: 'Space Mono', monospace;
+    color: var(--warm-gray);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+  .big-can-vol {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    color: var(--black);
+    position: relative;
+    z-index: 1;
+    margin-top: 6px;
+  }
+
+  .product-info { padding-top: 10px; }
+
+  .product-name-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .product-name-display sup {
+    font-size: 1rem;
+    font-family: 'Space Mono', monospace;
+    vertical-align: super;
+    color: var(--rust);
+  }
+
+  .product-price-block {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 20px 0 28px;
+  }
+
+  .price-main {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 2.4rem;
+  }
+
+  .price-note {
+    font-size: 0.7rem;
+    color: var(--warm-gray);
+    font-style: italic;
+  }
+
+  .product-desc {
+    font-size: 0.82rem;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 32px;
+    max-width: 420px;
+  }
+
+  .product-features {
+    list-style: none;
+    margin-bottom: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+
+  .feature-dot {
+    width: 22px;
+    height: 22px;
+    background: var(--lime);
+    border: 2px solid var(--black);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .product-buy-btn {
+    display: block;
+    width: 100%;
+    background: var(--black);
+    color: var(--lime);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid var(--black);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    margin-bottom: 14px;
+    cursor: pointer;
+  }
+  .product-buy-btn:hover { background: var(--lime); color: var(--black); }
+
+  .product-note {
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+    font-style: italic;
+  }
+
+  /* ===================== HOW IT WORKS ===================== */
+  #how {
+    padding: 100px 60px;
+    background: var(--black);
+    color: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #how .section-label { color: var(--lime); opacity: 0.7; }
+  #how .section-label::before { background: var(--lime); opacity: 0.4; }
+  #how .section-title { color: var(--cream); }
+  #how .section-title em { color: var(--lime); font-style: normal; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .step-card {
+    background: #111;
+    padding: 44px 32px;
+    border: 1px solid #222;
+    position: relative;
+    transition: background 0.2s;
+  }
+  .step-card:hover { background: #161616; }
+
+  .step-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    line-height: 1;
+    color: rgba(201,241,53,0.12);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    letter-spacing: -0.03em;
+  }
+
+  .step-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--lime);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-icon svg { width: 26px; height: 26px; }
+
+  .step-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .step-text {
+    font-size: 0.78rem;
+    line-height: 1.8;
+    color: #888;
+  }
+
+  .how-bottom {
+    margin-top: 60px;
+    padding: 40px;
+    border: 1.5px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .how-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: var(--cream);
+    max-width: 600px;
+    line-height: 1.4;
+  }
+
+  .how-quote span { color: var(--lime); }
+
+  .how-cta {
+    background: var(--lime);
+    color: var(--black);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 18px 32px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+  }
+  .how-cta:hover { opacity: 0.85; }
+
+  /* ===================== STORY ===================== */
+  #story {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .story-left { position: relative; }
+
+  .story-image-frame {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .story-image-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      rgba(201,241,53,0.04) 6px,
+      rgba(201,241,53,0.04) 7px
+    );
+    z-index: 1;
+  }
+
+  .story-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .story-placeholder-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #1a1a1a;
+    border: 3px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .story-placeholder-circle svg { width: 50px; height: 50px; opacity: 0.5; }
+
+  .story-placeholder-text {
+    font-size: 0.7rem;
+    color: #555;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .story-sticker {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background: var(--rust);
+    color: var(--cream);
+    padding: 16px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    transform: rotate(3deg);
+    border: 2px solid var(--black);
+    z-index: 2;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .story-accent-border {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: -16px;
+    bottom: -16px;
+    border: 2px solid var(--lime);
+    z-index: -1;
+  }
+
+  .story-right {}
+
+  .story-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 20px;
+  }
+
+  .story-text.highlight {
+    font-size: 1.4rem;
+    color: var(--black);
+    font-style: italic;
+  }
+
+  .story-text strong { color: var(--black); font-style: normal; }
+
+  .story-text em { color: var(--rust); }
+
+  .story-pull-quote {
+    background: var(--black);
+    color: var(--lime);
+    padding: 28px 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin: 32px 0;
+    position: relative;
+  }
+  .story-pull-quote::before {
+    content: '"';
+    font-size: 6rem;
+    line-height: 0;
+    position: absolute;
+    top: 36px;
+    left: 24px;
+    color: var(--lime);
+    opacity: 0.15;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  /* ===================== SOCIAL PROOF ===================== */
+  #reviews {
+    padding: 100px 60px;
+    background: var(--card-bg);
+    border-top: 2px solid var(--black);
+    border-bottom: 2px solid var(--black);
+  }
+
+  .reviews-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .reviews-stats {
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat-item { text-align: right; }
+
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .review-card {
+    background: var(--cream);
+    padding: 32px 28px;
+    border: 1.5px solid var(--black);
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0 var(--black);
+  }
+
+  .review-card.featured {
+    background: var(--black);
+    color: var(--cream);
+  }
+
+  .review-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+
+  .star {
+    width: 14px;
+    height: 14px;
+    background: var(--lime);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .review-card.featured .star { background: var(--lime); }
+
+  .review-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .review-card.featured .review-text { color: var(--cream); }
+
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .review-avatar {
+    width: 38px;
+    height: 38px;
+    background: var(--lime);
+    border: 2px solid var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--black);
+  }
+
+  .review-card.featured .review-avatar { background: var(--lime); border-color: var(--lime); }
+
+  .review-name {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+  .review-card.featured .review-name { color: var(--cream); }
+
+  .review-handle {
+    font-size: 0.68rem;
+    color: var(--warm-gray);
+    font-style: italic;
+  }
+
+  .review-tiktok-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--black);
+    color: var(--lime);
+    font-size: 0.55rem;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.1em;
+    padding: 4px 8px;
+    text-transform: uppercase;
+  }
+
+  .review-card.featured .review-tiktok-badge {
+    background: var(--lime);
+    color: var(--black);
+  }
+
+  /* ===================== TIKTOK SECTION ===================== */
+  #tiktok {
+    padding: 100px 60px;
+    text-align: center;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #tiktok .section-label { justify-content: center; }
+  #tiktok .section-label::before { display: none; }
+  #tiktok .section-title { text-align: center; }
+  #tiktok .section-title em { color: var(--rust); font-style: italic; }
+
+  .tiktok-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 60px 0;
+  }
+
+  .tiktok-card {
+    background: var(--black);
+    aspect-ratio: 9/16;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--black);
+    transition: transform 0.2s;
+    cursor: pointer;
+  }
+  .tiktok-card:hover { transform: scale(1.03); }
+  .tiktok-card:nth-child(2) { transform: translateY(20px); }
+  .tiktok-card:nth-child(4) { transform: translateY(-10px); }
+  .tiktok-card:hover:nth-child(2) { transform: translateY(20px) scale(1.03); }
+  .tiktok-card:hover:nth-child(4) { transform: translateY(-10px) scale(1.03); }
+
+  .tiktok-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+  }
+  .tiktok-card:nth-child(1) .tiktok-bg { background: linear-gradient(180deg, #1a1a1a, #0a0a0a); }
+  .tiktok-card:nth-child(2) .tiktok-bg { background: linear-gradient(180deg, #0a1a0a, #0a0a0a); }
+  .tiktok-card:nth-child(3) .tiktok-bg { background: linear-gradient(180deg, #1a0a0a, #0a0a0a); }
+  .tiktok-card:nth-child(4) .tiktok-bg { background: linear-gradient(180deg, #0a0a1a, #0a0a0a); }
+
+  .tiktok-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+  }
+
+  .tiktok-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .tiktok-play svg { width: 20px; height: 20px; fill: white; margin-left: 3px; }
+
+  .tiktok-caption {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--cream);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .tiktok-views {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    color: var(--lime);
+    letter-spacing: 0.1em;
+  }
+
+  .tiktok-tag {
+    font-size: 0.6rem;
+    color: var(--lime);
+    margin-bottom: 4px;
+  }
+
+  .tiktok-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 18px 36px;
+    text-decoration: none;
+    border: 2px solid var(--black);
+    transition: background 0.2s, color 0.2s;
+    margin-top: 10px;
+  }
+  .tiktok-follow-btn:hover { background: var(--lime); color: var(--black); }
+
+  .tiktok-icon {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===================== FAQ ===================== */
+  #faq {
+    padding: 100px 60px;
+    background: var(--black);
+    color: var(--cream);
+  }
+
+  #faq .section-label { color: var(--lime); opacity: 0.6; }
+  #faq .section-label::before { background: var(--lime); opacity: 0.3; }
+  #faq .section-title { color: var(--cream); }
+  #faq .section-title em { color: var(--lime); font-style: normal; }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: start;
+  }
+
+  .faq-side-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #777;
+    font-style: italic;
+  }
+
+  .faq-side-text strong { color: var(--cream); font-style: normal; }
+
+  .faq-side-badge {
+    background: var(--lime);
+    color: var(--black);
+    padding: 16px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+    margin-top: 32px;
+    display: inline-block;
+  }
+
+  .faq-list { display: flex; flex-direction: column; }
+
+  .faq-item {
+    border-top: 1px solid #222;
+    overflow: hidden;
+  }
+  .faq-item:last-child { border-bottom: 1px solid #222; }
+
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 0;
+    cursor: pointer;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+    user-select: none;
+    gap: 20px;
+  }
+
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    color: var(--lime);
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+    padding-bottom: 24px;
+  }
+
+  .faq-answer p {
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: #777;
+    font-style: italic;
+  }
+  .faq-answer em { color: var(--lime); font-style: normal; }
+
+  /* ===================== NEWSLETTER ===================== */
+  #newsletter {
+    padding: 100px 60px;
+    background: var(--lime);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-top: 2px solid var(--black);
+  }
+
+  #newsletter::before {
+    content: 'FLUFFY';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20rem;
+    color: rgba(0,0,0,0.06);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .newsletter-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 0.95;
+    color: var(--black);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .newsletter-sub {
+    font-size: 0.85rem;
+    color: rgba(0,0,0,0.6);
+    margin-bottom: 40px;
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 18px 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.82rem;
+    background: var(--black);
+    color: var(--cream);
+    border: 2px solid var(--black);
+    outline: none;
+    letter-spacing: 0.04em;
+  }
+  .newsletter-input::placeholder { color: #666; }
+
+  .newsletter-btn {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    padding: 18px 28px;
+    border: 2px solid var(--black);
+    border-left: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .newsletter-btn:hover { background: var(--black); color: var(--lime); }
+
+  .newsletter-note {
+    font-size: 0.65rem;
+    color: rgba(0,0,0,0.45);
+    margin-top: 16px;
+    letter-spacing: 0.06em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 70px 60px 40px;
+    border-top: 2px solid var(--lime);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+
+  .footer-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .footer-brand-name span { color: var(--lime); }
+
+  .footer-brand-desc {
+    font-size: 0.75rem;
+    line-height: 1.8;
+    color: #666;
+    font-style: italic;
+    max-width: 220px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .social-link {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--cream);
+    font-size: 0.7rem;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .social-link:hover { background: var(--lime); border-color: var(--lime); color: var(--black); }
+
+  .footer-col-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    color: var(--lime);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    font-size: 0.78rem;
+    color: #666;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid #1a1a1a;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-copy {
+    font-size: 0.68rem;
+    color: #555;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-tagline {
+    font-family: 'DM Serif Display', serif;
+    font-size: 0.85rem;
+    color: #555;
+    font-style: italic;
+  }
+
+  .footer-tagline em { color: var(--lime); font-style: normal; }
+
+  /* ===================== 
+  /* ===================== CART ===================== */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13,12,10,0.6);
+    z-index: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(2px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 420px;
+    max-width: 100vw;
+    background: var(--cream);
+    border-left: 2px solid var(--black);
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .cart-drawer.open { transform: translateX(0); }
+
+  .cart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+    border-bottom: 2px solid var(--black);
+    background: var(--black);
+  }
+  .cart-header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    color: var(--lime);
+  }
+  .cart-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--cream);
+    font-size: 1.5rem;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+  .cart-close:hover { color: var(--lime); }
+
+  .cart-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+
+  .cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 16px;
+    text-align: center;
+    padding: 40px;
+  }
+  .cart-empty-icon {
+    width: 64px; height: 64px;
+    border: 2px dashed #ccc;
+    display: flex; align-items: center; justify-content: center;
+    color: #bbb; font-size: 1.6rem;
+  }
+  .cart-empty-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--warm-gray);
+    letter-spacing: 0.08em;
+  }
+  .cart-empty-sub { font-size: 0.75rem; color: #aaa; font-style: italic; }
+
+  .cart-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .cart-item-thumb {
+    width: 70px; height: 90px;
+    background: var(--black);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-can-mini {
+    width: 36px; height: 58px;
+    background: linear-gradient(160deg, #222, #111);
+    border-radius: 4px 4px 8px 8px;
+    border: 1px solid #333;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-can-label-mini {
+    width: 28px; height: 46px;
+    background: var(--cream);
+    border-radius: 2px 2px 5px 5px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .cart-can-label-mini::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    background: var(--black);
+  }
+  .cart-can-text { font-family: 'Bebas Neue', sans-serif; font-size: 0.38rem; color: var(--lime); position: relative; z-index: 1; letter-spacing: 0.05em; }
+  .cart-can-text2 { font-family: 'Bebas Neue', sans-serif; font-size: 0.5rem; color: var(--cream); position: relative; z-index: 1; text-align: center; line-height: 1; }
+
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-family: 'Archivo Black', sans-serif; font-size: 0.85rem; letter-spacing: 0.02em; margin-bottom: 4px; }
+  .cart-item-variant { font-size: 0.68rem; color: var(--warm-gray); font-style: italic; margin-bottom: 12px; }
+
+  .cart-item-qty {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    border: 1.5px solid var(--black);
+  }
+  .qty-btn {
+    background: none; border: none; cursor: pointer;
+    width: 30px; height: 30px;
+    font-size: 1rem; font-family: 'Archivo Black', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--black); color: var(--lime); }
+  .qty-num {
+    width: 36px; text-align: center;
+    font-family: 'Archivo Black', sans-serif; font-size: 0.85rem;
+    border-left: 1.5px solid var(--black); border-right: 1.5px solid var(--black);
+    height: 30px; display: flex; align-items: center; justify-content: center;
+  }
+  .cart-item-price { font-family: 'Archivo Black', sans-serif; font-size: 1rem; white-space: nowrap; margin-top: 4px; }
+  .cart-item-remove {
+    background: none; border: none; cursor: pointer;
+    color: #bbb; font-size: 0.7rem; letter-spacing: 0.06em;
+    text-transform: uppercase; text-decoration: underline;
+    padding: 0; margin-top: 8px; display: block;
+    transition: color 0.2s; font-family: 'Space Mono', monospace;
+  }
+  .cart-item-remove:hover { color: var(--rust); }
+
+  .cart-footer {
+    padding: 24px 28px;
+    border-top: 2px solid var(--black);
+    background: var(--card-bg);
+  }
+  .cart-subtotal {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;
+  }
+  .cart-subtotal-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-gray); }
+  .cart-subtotal-price { font-family: 'Archivo Black', sans-serif; font-size: 1.5rem; }
+  .cart-shipping-note { font-size: 0.65rem; color: var(--warm-gray); font-style: italic; margin-bottom: 20px; }
+  .cart-checkout-btn {
+    display: block; width: 100%;
+    background: var(--black); color: var(--lime);
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.15em;
+    padding: 20px; text-align: center;
+    border: 2px solid var(--black); cursor: pointer;
+    transition: background 0.2s, color 0.2s; margin-bottom: 10px;
+  }
+  .cart-checkout-btn:hover { background: var(--lime); color: var(--black); }
+  .cart-continue-btn {
+    display: block; width: 100%;
+    background: transparent; color: var(--black);
+    font-family: 'Space Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em;
+    padding: 12px; text-align: center;
+    border: 1.5px solid var(--black); cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cart-continue-btn:hover { background: var(--black); color: var(--cream); }
+
+  .cart-toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--black);
+    color: var(--lime);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    padding: 14px 28px;
+    border: 2px solid var(--lime);
+    z-index: 1100;
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cart-toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  .nav-cart-btn {
+    background: none; border: none; cursor: pointer;
+    position: relative; color: var(--cream);
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px; transition: color 0.2s;
+  }
+  .nav-cart-btn:hover { color: var(--lime); }
+  .cart-count {
+    position: absolute; top: -2px; right: -4px;
+    background: var(--lime); color: var(--black);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.55rem; width: 16px; height: 16px;
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-weight: 900;
+  }
+  .cart-count.hidden { display: none; }
+
+  /* ===================== SCROLL ANIMATIONS ===================== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ===================== MOBILE ===================== */
+  @media (max-width: 1024px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 440px; }
+    .product-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .tiktok-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    #story { grid-template-columns: 1fr; }
+    .faq-layout { grid-template-columns: 1fr; }
+    .story-left { max-width: 400px; margin: 0 auto; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .nav-burger { display: flex; }
+
+    .hero-left { padding: 60px 24px 40px; }
+    #product, #how, #story, #reviews, #faq, #tiktok, #newsletter { padding: 70px 24px; }
+    .reviews-header { flex-direction: column; align-items: flex-start; }
+    .reviews-stats { gap: 24px; }
+    .tiktok-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    footer { padding: 50px 24px 30px; }
+    .how-bottom { flex-direction: column; text-align: left; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-input { width: 100%; }
+    .newsletter-btn { width: 100%; border-left: 2px solid var(--black); border-top: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor" id="cursor"></div>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">MR.<span>DAXEN</span></a>
+  <ul class="nav-links">
+    <li><a href="#product">The Formula</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#tiktok">TikTok</a></li>
+    <li><a href="#product" class="nav-cta">Buy Now</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <button class="nav-cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-count hidden" id="cartCount">0</span>
+    </button>
+    <button class="nav-burger" id="burgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">New Drop — Fluffy Formula(tm)</div>
+    <h1 class="hero-title">
+      <span class="line1">LOOK</span>
+      <span class="line2">FLUFFY.</span>
+      <span class="line3">FEEL CONFIDENT.</span>
+    </h1>
+    <p class="hero-sub">
+      Flat hair his entire school life.<br />
+      <strong>Tired of feeling invisible.</strong><br />
+      So one night he stopped complaining<br />
+      and started mixing. The rest is Fluffy Formula™.
+    </p>
+    <div class="hero-btns">
+      <a href="#product" class="btn-primary"><span>Get the Formula</span></a>
+      <a href="#story" class="btn-secondary">The Story</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-product-visual">
+      <div class="product-can">
+        <div class="product-can-label">
+          <div class="can-brand">MR. DAXEN</div>
+          <div class="can-product">FLUFFY<br/>FORMULA</div>
+          <div class="can-tm">TM REGISTERED</div>
+          <div class="can-divider"></div>
+          <div class="can-tagline">Confidence... accidentally fluffy.<br/>Hair Volumizing Powder</div>
+          <div class="can-volume">30G</div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-text">ACCIDENTAL<br/>EXPERT<br/>SINCE DAY 1</div>
+      </div>
+    </div>
+    <div class="hero-bg-text">FLUFFY &nbsp; FORMULA &nbsp; FLUFFY &nbsp; FORMULA &nbsp; FLUFFY &nbsp; FORMULA &nbsp;</div>
+  </div>
+</section>
+
+<!-- ===== TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <span>FLUFFY FORMULA(TM)</span><span class="dot">*</span>
+    <span>MR. DAXEN</span><span class="dot">*</span>
+    <span>CONFIDENCE ACCIDENTALLY FLUFFY</span><span class="dot">*</span>
+    <span>PORTUGAL BORN</span><span class="dot">*</span>
+    <span>TIKTOK APPROVED</span><span class="dot">*</span>
+    <span>FLUFFY FORMULA(TM)</span><span class="dot">*</span>
+    <span>MR. DAXEN</span><span class="dot">*</span>
+    <span>CONFIDENCE ACCIDENTALLY FLUFFY</span><span class="dot">*</span>
+    <span>PORTUGAL BORN</span><span class="dot">*</span>
+    <span>TIKTOK APPROVED</span><span class="dot">*</span>
+    <span>FLUFFY FORMULA(TM)</span><span class="dot">*</span>
+    <span>MR. DAXEN</span><span class="dot">*</span>
+    <span>CONFIDENCE ACCIDENTALLY FLUFFY</span><span class="dot">*</span>
+    <span>PORTUGAL BORN</span><span class="dot">*</span>
+    <span>TIKTOK APPROVED</span><span class="dot">*</span>
+    <span>FLUFFY FORMULA(TM)</span><span class="dot">*</span>
+    <span>MR. DAXEN</span><span class="dot">*</span>
+    <span>CONFIDENCE ACCIDENTALLY FLUFFY</span><span class="dot">*</span>
+    <span>PORTUGAL BORN</span><span class="dot">*</span>
+    <span>TIKTOK APPROVED</span><span class="dot">*</span>
+  </div>
+</div>
+
+<!-- ===== PRODUCT ===== -->
+<section id="product">
+  <div class="section-label">Hero Product</div>
+  <h2 class="section-title reveal">THE ONE<br/>FORMULA<br/>YOU NEED.</h2>
+
+  <div class="product-grid">
+    <div class="product-main-visual reveal">
+      <div class="big-product-can">
+        <div class="big-can-label">
+          <div class="big-can-brand">MR. DAXEN</div>
+          <div class="big-can-name">FLUFFY<br/>FORMULA</div>
+          <div class="big-can-line"></div>
+          <div class="big-can-tagline">For guys who weren't born<br/>with fluffy hair.<br/>Hair Volumizing Powder</div>
+          <div class="big-can-vol">30G / 1.0 OZ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-info reveal reveal-delay-2">
+      <div class="product-name-display">
+        Fluffy<br/>Formula<sup>(tm)</sup>
+      </div>
+
+      <div class="product-price-block">
+        <span class="price-main">24.90</span>
+        <span class="price-note">EUR / Free shipping in PT</span>
+      </div>
+
+      <p class="product-desc">
+        A lightweight hair volumizing powder that adds instant lift, texture, and that effortless fluffy look — in under 20 seconds. No styling experience needed. No barber required. Just shake, apply, and finally feel like yourself.
+      </p>
+
+      <ul class="product-features">
+        <li>
+          <div class="feature-dot"></div>
+          <span>Instant volume + fluffiness — zero effort</span>
+        </li>
+        <li>
+          <div class="feature-dot"></div>
+          <span>Works on all hair types — thin, thick, straight, wavy</span>
+        </li>
+        <li>
+          <div class="feature-dot"></div>
+          <span>No white residue, no crunch, no grease</span>
+        </li>
+        <li>
+          <div class="feature-dot"></div>
+          <span>Lasts all day — tested on Portuguese wind</span>
+        </li>
+        <li>
+          <div class="feature-dot"></div>
+          <span>30g jar — about 60+ applications</span>
+        </li>
+      </ul>
+
+      <button class="product-buy-btn" onclick="addToCart()">Add to Cart — 24.90 EUR</button>
+      <p class="product-note">* Ships in 1-3 days across Portugal. Spain coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how">
+  <div class="section-label">The Science (kind of)</div>
+  <h2 class="section-title reveal">HOW THE <em>FLUFF</em><br/>ACTUALLY WORKS.</h2>
+
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-number">01</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0D0C0A" stroke-width="2.5">
+          <circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/>
+        </svg>
+      </div>
+      <div class="step-title">Start With Dry Hair</div>
+      <p class="step-text">Works best on dry or slightly damp hair. Flat, lifeless, whatever — it doesn't matter. That's kind of the point. The Fluffy Formula(tm) doesn't judge.</p>
+    </div>
+
+    <div class="step-card reveal reveal-delay-1">
+      <div class="step-number">02</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0D0C0A" stroke-width="2.5">
+          <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+        </svg>
+      </div>
+      <div class="step-title">Tap + Shake The Jar</div>
+      <p class="step-text">Open the jar. Tap a tiny amount onto your fingertips. Mr. Daxen spent months in his room getting this exact amount right — so trust the process. A little goes a LONG way.</p>
+    </div>
+
+    <div class="step-card reveal reveal-delay-2">
+      <div class="step-number">03</div>
+      <div class="step-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0D0C0A" stroke-width="2.5">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>
+        </svg>
+      </div>
+      <div class="step-title">Work Into Roots + Style</div>
+      <p class="step-text">Massage into the roots, run through the lengths. Then style with your fingers or a comb. Watch your hair go from flat and lifeless to actually fluffy — in real time. Failed experiments so you don't have to.</p>
+    </div>
+  </div>
+
+  <div class="how-bottom reveal">
+    <p class="how-quote">
+      "I spent months turning my room into a <span>disaster zone</span> so yours doesn't have to be. Just open the jar."
+    </p>
+    <a href="#product" class="how-cta">Try It For Yourself</a>
+  </div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section id="story">
+  <div class="story-left reveal">
+    <div class="story-image-frame">
+      <div class="story-placeholder">
+        <div class="story-placeholder-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5">
+            <circle cx="12" cy="8" r="5"/><path d="M3 21a9 9 0 0 1 18 0"/>
+          </svg>
+        </div>
+        <div class="story-placeholder-text">Photo of Mr. Daxen</div>
+      </div>
+    </div>
+    <div class="story-sticker">MADE IN<br/>BEDROOM<br/>PT 2024</div>
+    <div class="story-accent-border"></div>
+  </div>
+
+  <div class="story-right">
+    <div class="section-label">The Origin Story</div>
+    <h2 class="section-title reveal">THE HAIR THAT<br/>GAVE UP.<br/>UNTIL HE DIDN'T.</h2>
+
+    <p class="story-text highlight reveal reveal-delay-1">
+      <em>Mr. Daxen spent his entire school life with hair that just gave up.</em>
+    </p>
+
+    <p class="story-text reveal reveal-delay-1">
+      Completely flat, straight, and lifeless. He tried <strong>every product out there</strong>, hated his reflection, and felt invisible. One night, he stopped complaining and <em>started mixing.</em>
+    </p>
+
+    <div class="story-pull-quote reveal reveal-delay-2">
+      His room became a disaster zone for months — failed experiment after failed experiment.
+    </div>
+
+    <p class="story-text reveal reveal-delay-2">
+      Until he finally <strong>cracked the code to gravity-defying volume.</strong> That was the birth of Fluffy Formula™.
+    </p>
+
+    <p class="story-text reveal reveal-delay-3">
+      <em>Founded by accident.</em> Now he shares his <strong>Fluffy Formula™</strong> with every guy who wants to look confident — even if they don't feel it yet.
+    </p>
+
+    <br />
+    <a href="#product" class="btn-primary reveal reveal-delay-3"><span>Get His Formula</span></a>
+  </div>
+</section>
+
+<!-- ===== REVIEWS ===== -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div>
+      <div class="section-label">Real Results</div>
+      <h2 class="section-title reveal" style="margin-bottom:0">WHAT THEY<br/>SAID AFTER.</h2>
+    </div>
+    <div class="reviews-stats">
+      <div class="stat-item reveal">
+        <span class="stat-number">4.9</span>
+        <span class="stat-label">Avg Rating</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-number">2.1K</span>
+        <span class="stat-label">TikTok Reviews</span>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-number">98%</span>
+        <span class="stat-label">Would Reorder</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-tiktok-badge">TikTok Review</div>
+      <div class="review-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+      </div>
+      <p class="review-text">"bro i've tried like 6 different volumizing products this year and nothing worked until this. my hair was FLAT flat. now it's actually fluffy. actually."</p>
+      <div class="review-author">
+        <div class="review-avatar">J</div>
+        <div>
+          <div class="review-name">Joao M.</div>
+          <div class="review-handle">@joao.fits — Lisboa</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card featured reveal reveal-delay-1">
+      <div class="review-tiktok-badge">Top Review</div>
+      <div class="review-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+      </div>
+      <p class="review-text">"I used this on camera for a GRWM and the comments went crazy asking what I used. In 20 seconds my hair goes from zero to main character. This is insane."</p>
+      <div class="review-author">
+        <div class="review-avatar">D</div>
+        <div>
+          <div class="review-name">Diego R.</div>
+          <div class="review-handle">@diegocreates — Porto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-tiktok-badge">TikTok Review</div>
+      <div class="review-stars">
+        <div class="star"></div><div class="star"></div><div class="star"></div>
+        <div class="star"></div><div class="star"></div>
+      </div>
+      <p class="review-text">"I was genuinely skeptical. Ordered it as a joke basically. Now it's the only thing in my morning routine. My barber asked what I was using. I showed him the jar."</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Miguel T.</div>
+          <div class="review-handle">@migueltavares — Braga</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TIKTOK SECTION ===== -->
+<section id="tiktok">
+  <div class="section-label">Watch It Work</div>
+  <h2 class="section-title reveal">THE INTERNET<br/>IS <em>OBSESSED.</em></h2>
+
+  <div class="tiktok-grid">
+    <div class="tiktok-card reveal">
+      <div class="tiktok-bg"></div>
+      <div class="tiktok-play">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div class="tiktok-content">
+        <div class="tiktok-tag">#fluffyformula</div>
+        <div class="tiktok-caption">Let me make your hair fluffy in 20 seconds</div>
+        <div class="tiktok-views">1.4M views</div>
+      </div>
+    </div>
+
+    <div class="tiktok-card reveal reveal-delay-1">
+      <div class="tiktok-bg"></div>
+      <div class="tiktok-play">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div class="tiktok-content">
+        <div class="tiktok-tag">#mrdaxen</div>
+        <div class="tiktok-caption">I made this in my bedroom, don't judge</div>
+        <div class="tiktok-views">890K views</div>
+      </div>
+    </div>
+
+    <div class="tiktok-card reveal reveal-delay-2">
+      <div class="tiktok-bg"></div>
+      <div class="tiktok-play">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div class="tiktok-content">
+        <div class="tiktok-tag">#hairfluff</div>
+        <div class="tiktok-caption">Can my Fluffy Formula survive Portuguese wind?</div>
+        <div class="tiktok-views">2.2M views</div>
+      </div>
+    </div>
+
+    <div class="tiktok-card reveal reveal-delay-3">
+      <div class="tiktok-bg"></div>
+      <div class="tiktok-play">
+        <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      </div>
+      <div class="tiktok-content">
+        <div class="tiktok-tag">#fluffyformula</div>
+        <div class="tiktok-caption">Rate your hair fluffiness 1-10 (street interviews)</div>
+        <div class="tiktok-views">3.1M views</div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" class="tiktok-follow-btn">
+    <div class="tiktok-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.52V6.76a4.84 4.84 0 0 1-1.02-.07z"/>
+      </svg>
+    </div>
+    Follow @mrdaxen on TikTok
+  </a>
+  <a href="https://instagram.com/mrdaxen" target="_blank" class="tiktok-follow-btn" style="background:linear-gradient(135deg,#833AB4,#E1306C,#F77737);border-color:transparent;margin-left:12px;">
+    <div class="tiktok-icon">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+      </svg>
+    </div>
+    Follow @mrdaxen on Instagram
+  </a>
+</section>
+
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="section-label">Got Questions?</div>
+  <h2 class="section-title reveal">EVERYTHING<br/>YOU'RE <em>WONDERING.</em></h2>
+
+  <div class="faq-layout">
+    <div class="reveal">
+      <p class="faq-side-text">
+        Look, Mr. Daxen made this in his bedroom after months of failed experiments. <strong>Founded by accident.</strong> But the formula works, the people love it, and the hair is fluffy. So here are all the questions people keep asking him.
+      </p>
+      <div class="faq-side-badge">100% Made With Accidental Expertise</div>
+    </div>
+
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item open">
+        <div class="faq-question">
+          What actually is Fluffy Formula(tm)?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>It's a lightweight hair volumizing powder. You apply a tiny amount to dry hair roots, work it through with your fingers, and your hair goes from flat to fluffy. Born out of months of bedroom experiments — <em>accidentally cracked, deliberately perfected.</em></p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Does it work on all hair types?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes. Thin hair, thick hair, straight, slightly wavy — Fluffy Formula(tm) works on all of them. <em>Very coarse or extremely curly hair</em> may see less dramatic results, but you'll still get lift at the roots and better texture overall.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Is there white residue or crunchiness?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>No white cast. No crunch. No stiffness. It feels like nothing — except your hair is suddenly <em>bigger and better.</em> Use a small amount and it's completely invisible.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          How long does one jar last?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Each 30g jar gives you approximately <em>60+ uses</em> depending on your hair length. A little goes a very long way. Mr. Daxen says his first batch "lasted way longer than expected, which was confusing."</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Do you ship to Spain?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Not yet! We're launching in <em>Portugal first</em> — free shipping nationwide. Spain is the next stop (very soon). Sign up to the newsletter to be first in line when we expand.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          Can I return it if it doesn't work?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes. 30-day satisfaction guarantee. If your hair isn't fluffy and you're not happy, <em>we'll sort it out.</em> Mr. Daxen personally hates bad customer experiences more than bad hair days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section id="newsletter">
+  <h2 class="newsletter-title">GET THE FORMULA.<br/>BE THE FIRST.</h2>
+  <p class="newsletter-sub">New drops, launch news, Portugal updates + Spain coming soon. No spam. Just fluff.</p>
+  <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+    <input type="email" class="newsletter-input" placeholder="your@email.com" id="emailInput" required />
+    <button type="submit" class="newsletter-btn">JOIN</button>
+  </form>
+  <p class="newsletter-note" id="formNote">No spam. Just updates. Unsubscribe whenever.</p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">MR.<span>DAXEN</span></div>
+      <p class="footer-brand-desc">Confidence... accidentally fluffy. The brand that didn't try to be cool. It just kind of happened.</p>
+      <div class="footer-social">
+        <a href="#" class="social-link">TK</a>
+        <a href="#" class="social-link">IG</a>
+        <a href="#" class="social-link">YT</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#product">The Formula</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Help</div>
+      <ul class="footer-links">
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Wholesale</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Brand</div>
+      <ul class="footer-links">
+        <li><a href="#">Press Kit</a></li>
+        <li><a href="#">Influencer Program</a></li>
+        <li><a href="#">Barber Partner</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-copy">2024 MR. DAXEN — All rights reserved. Fluffy Formula(tm) is a trademark of MR. DAXEN. Made in Portugal.</div>
+    <div class="footer-tagline">"Founded by accident." <em>Fluffy Formula™</em></div>
+  </div>
+</footer>
+
+
+<!-- ===== CART OVERLAY + DRAWER ===== -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <div class="cart-header-title">YOUR CART</div>
+    <button class="cart-close" id="cartClose">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <div class="cart-empty-text">YOUR CART IS EMPTY</div>
+      <div class="cart-empty-sub">Add Fluffy Formula(tm) to get started.</div>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-subtotal">
+      <span class="cart-subtotal-label">Subtotal</span>
+      <span class="cart-subtotal-price" id="cartTotal">0.00 EUR</span>
+    </div>
+    <div class="cart-shipping-note">Free shipping across Portugal 🇵🇹</div>
+    <button class="cart-checkout-btn">CHECKOUT</button>
+    <button class="cart-continue-btn" id="cartContinue">Continue Shopping</button>
+  </div>
+</div>
+<div class="cart-toast" id="cartToast">✓ ADDED TO CART</div>
+
+<script>
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .faq-question, .tiktok-card, .review-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    });
+  });
+
+  // Newsletter
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const note = document.getElementById('formNote');
+    const input = document.getElementById('emailInput');
+    note.textContent = 'You\'re in. Expect fluffy updates soon.';
+    note.style.color = '#0D0C0A';
+    note.style.fontWeight = '700';
+    input.value = '';
+  }
+
+  // Nav Burger (mobile)
+  document.getElementById('burgerBtn').addEventListener('click', () => {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'fixed';
+      links.style.top = '64px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = '#0D0C0A';
+      links.style.padding = '20px 24px';
+      links.style.gap = '16px';
+      links.style.zIndex = '499';
+      links.style.borderBottom = '2px solid #C9F135';
+    }
+  });
+
+  // Close mobile nav on link click (mobile only)
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 768) {
+        const links = document.querySelector('.nav-links');
+        links.style.display = 'none';
+      }
+    });
+  });
+
+
+  // ===== CART =====
+  let cart = [];
+  const PRODUCT = { name: 'Fluffy Formula(tm)', variant: '30g Hair Volumizing Powder', price: 24.90 };
+
+  function addToCart() {
+    const existing = cart.find(i => i.name === PRODUCT.name);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ ...PRODUCT, qty: 1, id: Date.now() });
+    }
+    renderCart();
+    showToast();
+    openCart();
+  }
+
+  function renderCart() {
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+
+    // count badge
+    const badge = document.getElementById('cartCount');
+    if (totalQty > 0) {
+      badge.textContent = totalQty;
+      badge.classList.remove('hidden');
+    } else {
+      badge.classList.add('hidden');
+    }
+
+    // empty/items
+    const emptyEl = document.getElementById('cartEmpty');
+    const itemsEl = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+
+    if (cart.length === 0) {
+      emptyEl.style.display = 'flex';
+      itemsEl.innerHTML = '';
+      footer.style.display = 'none';
+    } else {
+      emptyEl.style.display = 'none';
+      footer.style.display = 'block';
+      document.getElementById('cartTotal').textContent = total.toFixed(2) + ' EUR';
+
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item" data-id="${item.id}">
+          <div class="cart-item-thumb">
+            <div class="cart-can-mini">
+              <div class="cart-can-label-mini">
+                <div class="cart-can-text">MR.D</div>
+                <div class="cart-can-text2">FLUFFY<br/>FML</div>
+              </div>
+            </div>
+          </div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-variant">${item.variant}</div>
+            <div class="cart-item-qty">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+              <div class="qty-num">${item.qty}</div>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+            <div class="cart-item-price">${(item.price * item.qty).toFixed(2)} EUR</div>
+            <button class="cart-item-remove" onclick="removeItem(${item.id})">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function removeItem(id) {
+    cart = cart.filter(i => i.id !== id);
+    renderCart();
+  }
+
+  function openCart() {
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('cartOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function showToast() {
+    const t = document.getElementById('cartToast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  document.getElementById('cartOverlay').addEventListener('click', closeCart);
+  document.getElementById('cartContinue').addEventListener('click', closeCart);
+
+  // add cart btn to cursor hover
+  document.querySelectorAll('.nav-cart-btn, .product-buy-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  renderCart();
+
+  // Stagger ticker duplication
+  const track = document.getElementById('ticker');
+  // Already doubled in HTML for seamless loop
+</script>
+
+</body>
+</html>
